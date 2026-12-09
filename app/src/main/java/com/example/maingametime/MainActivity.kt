@@ -12,8 +12,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
-import com.example.maingametime.ui.theme.MainGameTimeTheme
-import com.example.uikit.UiKitButton
+import com.example.maingametime.presentation.ui.theme.MainGameTimeTheme
 import com.example.uikit.UiKitCard
 
 
@@ -52,4 +51,6 @@ fun GreetingPreview() {
     MainGameTimeTheme {
         Greeting("Android")
     }
+
 }
+

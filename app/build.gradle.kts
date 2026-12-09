@@ -1,6 +1,8 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
+    kotlin("plugin.serialization") version "2.5.0"
+
 }
 
 android {
@@ -57,4 +59,11 @@ dependencies {
 
     // THERE
     implementation("com.github.Dan1skk:LearnGameTime:1.0.2")
+    implementation("com.github.Dan1skk:GameTimeNetwork:1.0.0")
+
+    //ktor koin
+    implementation("io.ktor:ktor-client-android:3.6.2")
+    implementation("io.insert-koin:koin-android")
+    implementation("io.insert-koin:koin-androidx-compose:4.2.2")
+
 }
