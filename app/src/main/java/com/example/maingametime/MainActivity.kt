@@ -12,6 +12,13 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
+import com.example.maingametime.presentation.onboard.OnBoardScreen
+import com.example.maingametime.presentation.onboard.OnBoardingPage
+import com.example.maingametime.presentation.onboard.OnBoardingPages
+import com.example.maingametime.presentation.splash.SplashScreen
 import com.example.maingametime.presentation.ui.theme.MainGameTimeTheme
 import com.example.uikit.UiKitCard
 
@@ -22,35 +29,23 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             MainGameTimeTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Box(modifier = Modifier.padding(innerPadding)) {
-                        UiKitCard(
-                            header = "Schedule",
-                            description = "Easily schedule event/games then find like minded players for battle. You up for it?",
-                            img = R.drawable.e0eede2c998db45f76c40f1c4cc113d1f64011e0,
-                            onClick = {},
+                val navController = rememberNavController()
+
+                NavHost(navController, startDestination = Splash) {
+                    composable<Splash> {
+                        SplashScreen(
+                            onNext = { navController.navigate(OnBoard) }
                         )
                     }
+                    composable<OnBoard> {
+                        OnBoardScreen(
+                            pageCount = OnBoardingPages,
+                            onNavigate = {}
+                        )
+                    }
+
                 }
             }
         }
     }
 }
-
-@Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Hello $name!",
-        modifier = modifier
-    )
-}
-
-@Preview(showBackground = true)
-@Composable
-fun GreetingPreview() {
-    MainGameTimeTheme {
-        Greeting("Android")
-    }
-
-}
-

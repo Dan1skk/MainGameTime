@@ -1,0 +1,9 @@
+package com.example.maingametime
+
+import kotlinx.serialization.Serializable
+
+@Serializable
+object Splash
+
+@Serializable
+object OnBoard
