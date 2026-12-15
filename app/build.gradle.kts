@@ -50,6 +50,8 @@ dependencies {
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.navigation.compose)
+    implementation(files("libs/networkkit-debug.aar"))
+    implementation(files("libs/uikit-debug.aar"))
     testImplementation(libs.junit)
     androidTestImplementation(platform(libs.androidx.compose.bom))
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)
@@ -58,13 +60,19 @@ dependencies {
     debugImplementation(libs.androidx.compose.ui.test.manifest)
     debugImplementation(libs.androidx.compose.ui.tooling)
 
-    // THERE
-    implementation("com.github.Dan1skk:LearnGameTime:1.0.7")
-    implementation("com.github.Dan1skk:GameTimeNetwork:1.0.0")
-
     //ktor koin
     implementation("io.ktor:ktor-client-android:3.6.2")
     implementation("io.insert-koin:koin-android")
     implementation("io.insert-koin:koin-androidx-compose:4.2.2")
+
+    //supabase
+    implementation(platform("io.github.jan-tennert.supabase:bom:3.9.0"))
+    implementation("io.github.jan-tennert.supabase:postgrest-kt")
+    implementation("io.github.jan-tennert.supabase:auth-kt")
+    implementation("io.github.jan-tennert.supabase:realtime-kt")
+
+    //coil
+    implementation("io.coil-kt.coil3:coil-compose:3.7.0")
+    implementation("io.coil-kt.coil3:coil-network-okhttp:3.7.0")
 
 }

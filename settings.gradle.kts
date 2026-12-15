@@ -19,8 +19,6 @@ dependencyResolutionManagement {
     repositories {
         google()
         mavenCentral()
-        // THERE
-        maven("https://jitpack.io")
     }
 }
 

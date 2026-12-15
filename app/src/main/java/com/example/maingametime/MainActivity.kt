@@ -15,6 +15,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.example.maingametime.presentation.landing.LandingScreen
 import com.example.maingametime.presentation.onboard.OnBoardScreen
 import com.example.maingametime.presentation.onboard.OnBoardingPage
 import com.example.maingametime.presentation.onboard.OnBoardingPages
@@ -48,13 +49,34 @@ class MainActivity : ComponentActivity() {
                     composable<SignUp> {
                         SignUpScreen(
                             onSignInTravel = { navController.navigate(SignIn) },
-                            onNextTravel = {},
+                            onNextTravel = {
+                                navController.navigate(Landing) {
+                                    popUpTo(0) {
+                                        inclusive = true
+                                    }
+                                }
+                            },
                         )
                     }
                     composable<SignIn> {
                         SignInScreen(
                             onSignUpTravel = { navController.navigate(SignUp) },
-                            onNextTravel = {}
+                            onNextTravel = {
+                                navController.navigate(Landing) {
+                                    popUpTo(0) {
+                                        inclusive = true
+                                    }
+                                }
+                            }
+                        )
+                    }
+                    composable<Landing> {
+                        LandingScreen(
+                            onStatisticsClick = {},
+                            onDiscoverClick = {},
+                            onFabClick = {},
+                            onChatClick = {},
+                            onProfileClick = {}
                         )
                     }
                 }
