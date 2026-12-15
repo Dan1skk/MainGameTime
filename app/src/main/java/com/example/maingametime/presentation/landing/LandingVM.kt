@@ -20,10 +20,12 @@ class LandingVM(
 
     init {
         viewModelScope.launch {
+            _state.update { it.copy(isLoading = true) }
             try {
                 val data = fetchUserDataUseCase()
-                _state.update { it.copy(userInfoModel = data) }
+                _state.update { it.copy(userInfoModel = data, isLoading = false) }
             } catch (e: Exception) {
+                _state.update { it.copy(isLoading = false) }
                 Log.e("LandingVm", "Error fetch userdata")
             }
         }
@@ -31,11 +33,13 @@ class LandingVM(
 
     fun onLogOut() {
         viewModelScope.launch {
+            _state.update { it.copy(isLoading = true) }
             try {
                 logOutUseCase()
-                _state.update { it.copy(loggedOut = true) }
+                _state.update { it.copy(loggedOut = true, isLoading = false) }
                 Log.d("LandingVm", "Logged out")
             } catch (e: Exception) {
+                _state.update { it.copy(isLoading = false) }
                 Log.e("LandingVmM", "Logg out error")
             }
         }

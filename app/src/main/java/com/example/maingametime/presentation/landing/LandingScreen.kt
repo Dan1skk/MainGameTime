@@ -13,6 +13,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
+import com.example.maingametime.presentation.common.CustomIndicator
 import com.example.maingametime.presentation.sidemenu.SideMenuScreen
 import com.example.uikit.bottombar.UiKitBottomBar
 import kotlinx.coroutines.coroutineScope

@@ -27,6 +27,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.maingametime.R
 import com.example.maingametime.presentation.common.CustomAlertDialog
+import com.example.maingametime.presentation.common.CustomIndicator
 import com.example.uikit.UiKitButton
 import com.example.uikit.UiKitColor
 import com.example.uikit.UiKitInputField
@@ -47,6 +48,9 @@ fun SignUpScreen(
     }
 
     Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
+
+        if (state.value.isLoading) CustomIndicator()
+
         LazyColumn(
             modifier = Modifier
                 .fillMaxSize()
