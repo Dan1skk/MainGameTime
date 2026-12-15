@@ -59,7 +59,7 @@ dependencies {
     debugImplementation(libs.androidx.compose.ui.tooling)
 
     // THERE
-    implementation("com.github.Dan1skk:LearnGameTime:1.0.2")
+    implementation("com.github.Dan1skk:LearnGameTime:1.0.7")
     implementation("com.github.Dan1skk:GameTimeNetwork:1.0.0")
 
     //ktor koin

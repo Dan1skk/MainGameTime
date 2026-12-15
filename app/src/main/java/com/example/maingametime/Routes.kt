@@ -7,3 +7,6 @@ object Splash
 
 @Serializable
 object OnBoard
+
+@Serializable
+object SignUp
