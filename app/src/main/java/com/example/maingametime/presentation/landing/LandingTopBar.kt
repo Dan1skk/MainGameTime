@@ -59,7 +59,7 @@ fun LandingTopBar(
         Text(
             text = userName,
             fontFamily = FontFamily(Font(com.example.uikit.R.font.poppins_reg)),
-            fontSize = 10.sp
+            fontSize = 12.sp
         )
     }
 }

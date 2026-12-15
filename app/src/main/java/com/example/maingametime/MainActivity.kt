@@ -89,7 +89,16 @@ class MainActivity : ComponentActivity() {
                             onDiscoverClick = {},
                             onFabClick = {},
                             onChatClick = {},
-                            onProfileClick = {}
+                            onProfileClick = {},
+                            onLogOutNav = {
+                                navController.navigate(SignIn) {
+                                    popUpTo(0) {
+                                        inclusive = true
+                                    }
+                                }
+                            },
+                            onLanguageClick = {},
+                            onSkinChangeClick = {}
                         )
                     }
                 }

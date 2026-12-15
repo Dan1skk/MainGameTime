@@ -4,6 +4,7 @@ import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.maingametime.domain.usecase.FetchUserDataUseCase
+import com.example.maingametime.domain.usecase.LogOutUseCase
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -11,8 +12,9 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 class LandingVM(
-    private val fetchUserDataUseCase: FetchUserDataUseCase
-): ViewModel() {
+    private val fetchUserDataUseCase: FetchUserDataUseCase,
+    private val logOutUseCase: LogOutUseCase
+) : ViewModel() {
     private val _state = MutableStateFlow(LandingState())
     val state: StateFlow<LandingState> = _state.asStateFlow()
 
@@ -23,6 +25,18 @@ class LandingVM(
                 _state.update { it.copy(userInfoModel = data) }
             } catch (e: Exception) {
                 Log.e("LandingVm", "Error fetch userdata")
+            }
+        }
+    }
+
+    fun onLogOut() {
+        viewModelScope.launch {
+            try {
+                logOutUseCase()
+                _state.update { it.copy(loggedOut = true) }
+                Log.d("LandingVm", "Logged out")
+            } catch (e: Exception) {
+                Log.e("LandingVmM", "Logg out error")
             }
         }
     }
