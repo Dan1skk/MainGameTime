@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -40,7 +41,10 @@ fun LandingTopBar(
         verticalAlignment = Alignment.CenterVertically
     ) {
         IconButton(onClick = onHamburgerClick) {
-            Icon(painter = painterResource(R.drawable.hamburger), contentDescription = null)
+            Icon(
+                painter = painterResource(R.drawable.hamburger), contentDescription = null,
+                tint = UiKitColor.redMain
+            )
         }
         Spacer(Modifier.weight(1f))
         AsyncImage(
@@ -51,6 +55,7 @@ fun LandingTopBar(
                 .clip(CircleShape)
                 .border(width = 2.dp, color = UiKitColor.redMain, shape = CircleShape)
         )
+        Spacer(Modifier.width(4.dp))
         Text(
             text = userName,
             fontFamily = FontFamily(Font(com.example.uikit.R.font.poppins_reg)),

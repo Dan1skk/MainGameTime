@@ -37,7 +37,20 @@ class MainActivity : ComponentActivity() {
                 NavHost(navController, startDestination = Splash) {
                     composable<Splash> {
                         SplashScreen(
-                            onNext = { navController.navigate(OnBoard) }
+                            landingNav = {
+                                navController.navigate(Landing) {
+                                    popUpTo(0) {
+                                        inclusive = true
+                                    }
+                                }
+                            },
+                            onBoardNav = {
+                                navController.navigate(OnBoard) {
+                                    popUpTo(0) {
+                                        inclusive = true
+                                    }
+                                }
+                            },
                         )
                     }
                     composable<OnBoard> {

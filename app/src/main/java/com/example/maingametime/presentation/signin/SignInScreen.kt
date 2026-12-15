@@ -34,7 +34,11 @@ import com.example.uikit.UiKitInputField
 import org.koin.androidx.compose.koinViewModel
 
 @Composable
-fun SignInScreen(vm: SignInVM = koinViewModel(), onSignUpTravel: () -> Unit, onNextTravel: () -> Unit) {
+fun SignInScreen(
+    vm: SignInVM = koinViewModel(),
+    onSignUpTravel: () -> Unit,
+    onNextTravel: () -> Unit
+) {
     val state by vm.state.collectAsState()
 
     LaunchedEffect(state.signInComplete) {
@@ -99,15 +103,16 @@ fun SignInScreen(vm: SignInVM = koinViewModel(), onSignUpTravel: () -> Unit, onN
                         )
                     }
                     Spacer(Modifier.height(24.dp))
-                    UiKitButton(
-                        onClick = { vm.OnSignIn() },
-                        name = "Let’s Combat!",
-                    )
-                    Spacer(Modifier.height(34.dp))
+
                     Column(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalAlignment = Alignment.CenterHorizontally
                     ) {
+                        UiKitButton(
+                            onClick = { vm.OnSignIn() },
+                            name = "Let’s Combat!",
+                        )
+                        Spacer(Modifier.height(34.dp))
                         Text(
                             "Connect With:",
                             fontSize = 12.sp,
