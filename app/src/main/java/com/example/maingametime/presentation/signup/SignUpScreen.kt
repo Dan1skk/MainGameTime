@@ -45,11 +45,6 @@ fun SignUpScreen(
             onNextTravel()
         }
     }
-//    LaunchedEffect(state.value.errorMsg) {
-//        if (state.value.errorMsg.isNotBlank()) {
-//            showAlertDiag
-//        }
-//    }
 
     Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
         LazyColumn(
@@ -178,5 +173,9 @@ fun SignUpScreen(
                 }
             }
         }
+        if (state.value.errorMsg.isNotBlank()) CustomAlertDialog(
+            onDismissReq = { vm.ErrorMsgCleaner() },
+            textMsg = state.value.errorMsg
+        )
     }
 }

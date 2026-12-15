@@ -10,3 +10,6 @@ object OnBoard
 
 @Serializable
 object SignUp
+
+@Serializable
+object SignIn

@@ -18,6 +18,7 @@ import androidx.navigation.compose.rememberNavController
 import com.example.maingametime.presentation.onboard.OnBoardScreen
 import com.example.maingametime.presentation.onboard.OnBoardingPage
 import com.example.maingametime.presentation.onboard.OnBoardingPages
+import com.example.maingametime.presentation.signin.SignInScreen
 import com.example.maingametime.presentation.signup.SignUpScreen
 import com.example.maingametime.presentation.splash.SplashScreen
 import com.example.maingametime.presentation.ui.theme.MainGameTimeTheme
@@ -46,8 +47,14 @@ class MainActivity : ComponentActivity() {
                     }
                     composable<SignUp> {
                         SignUpScreen(
-                            onSignInTravel = {},
+                            onSignInTravel = { navController.navigate(SignIn) },
                             onNextTravel = {},
+                        )
+                    }
+                    composable<SignIn> {
+                        SignInScreen(
+                            onSignUpTravel = { navController.navigate(SignUp) },
+                            onNextTravel = {}
                         )
                     }
                 }
