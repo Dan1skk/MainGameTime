@@ -17,9 +17,9 @@ class ScheduleVM(
     val state: StateFlow<ScheduleState> = _state.asStateFlow()
 
     private val images = listOf(
-        "",
-        "",
-        ""
+        "https://isgwonjyelvvkulivmkd.supabase.co/storage/v1/object/sign/bucket1/crocodile.jpg?token=eyJraWQiOiJkNGUyMGFlOC02Y2ZmLTQ5ZmItYTAyNS1kMDdmOThkYTg5NmIiLCJhbGciOiJFUzI1NiJ9.eyJ1cmwiOiJidWNrZXQxL2Nyb2NvZGlsZS5qcGciLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzk3NDAxNzI2LCJleHAiOjE4Mjg5Mzc3MjZ9.4rqb5zZF_dNvTNMX4up5kWjPmO1pjrIp8fy2eLDjvhfVdUiCFA9OFqcRqQfAuMfLtKg4m3-hDpI1hEpDH0WT3g",
+        "https://isgwonjyelvvkulivmkd.supabase.co/storage/v1/object/sign/bucket1/dragon.jpg?token=eyJraWQiOiJkNGUyMGFlOC02Y2ZmLTQ5ZmItYTAyNS1kMDdmOThkYTg5NmIiLCJhbGciOiJFUzI1NiJ9.eyJ1cmwiOiJidWNrZXQxL2RyYWdvbi5qcGciLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzk3NDAxNzQwLCJleHAiOjE4Mjg5Mzc3NDB9.QKPPkQdTUnYpfGWltGHey0bCqw1iFoqDqo2la5scq71tdwWfaeFWAoZG3H8Ls8WD3seB8JgwCn3SSvkm9KI8xA",
+        "https://isgwonjyelvvkulivmkd.supabase.co/storage/v1/object/sign/bucket1/kitty.jpg?token=eyJraWQiOiJkNGUyMGFlOC02Y2ZmLTQ5ZmItYTAyNS1kMDdmOThkYTg5NmIiLCJhbGciOiJFUzI1NiJ9.eyJ1cmwiOiJidWNrZXQxL2tpdHR5LmpwZyIsInNjb3BlIjoiZG93bmxvYWQiLCJpYXQiOjE3OTc0MDE3NTIsImV4cCI6MTgyODkzNzc1Mn0.ylyLsZhOyqqdnp5V1sbDWEvawuYxWO5Kda6xfGvtaMTjNNInWQhNftZes9AMitYRlh3mW-GJ5MnDSpPkG9lZ_A"
     )
 
     fun onPublish() {
@@ -60,6 +60,7 @@ class ScheduleVM(
     }
 
 
+    fun errorMsgCleaner(){_state.update { it.copy(errorMsg = "") }}
     fun gameNameUpdate(newName: String) {
         _state.update { it.copy(gameName = newName) }
     }
@@ -95,6 +96,6 @@ class ScheduleVM(
     }
 
     fun notifySwitch() {
-        _state.value.isNotifyEnabled != _state.value.isNotifyEnabled
+        _state.update { it.copy(isNotifyEnabled = !_state.value.isNotifyEnabled) }
     }
 }

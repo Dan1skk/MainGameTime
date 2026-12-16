@@ -16,3 +16,6 @@ object SignIn
 
 @Serializable
 object Landing
+
+@Serializable
+object Schedule

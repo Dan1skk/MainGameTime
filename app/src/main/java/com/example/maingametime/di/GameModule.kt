@@ -1,0 +1,12 @@
+package com.example.maingametime.di
+
+import com.example.maingametime.domain.usecase.CreateGameUseCase
+import com.example.networkkit.data.repository.GameRepositoryImpl
+import com.example.networkkit.domain.repository.GameRepository
+import org.koin.dsl.module
+
+val GameModule = module {
+    single<GameRepository> { GameRepositoryImpl() }
+
+    factory { CreateGameUseCase(get()) }
+}

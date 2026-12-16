@@ -2,7 +2,7 @@ package com.example.maingametime.presentation.schedule
 
 import android.app.DatePickerDialog
 import android.app.TimePickerDialog
-import android.icu.util.Calendar
+import android.util.Log
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -18,6 +18,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -30,6 +31,8 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.maingametime.R
+import com.example.maingametime.presentation.common.CustomAlertDialog
+import com.example.maingametime.presentation.common.CustomIndicator
 import com.example.uikit.UiKitButton
 import com.example.uikit.UiKitCheckBox
 import com.example.uikit.UiKitColor
@@ -37,20 +40,22 @@ import com.example.uikit.UiKitInputField
 import com.example.uikit.UiKitSelect
 import org.koin.compose.viewmodel.koinViewModel
 
-@Composable
-@Preview(showBackground = true, showSystemUi = true)
-private fun presss() {
-    ScheduleScreen(vm = ScheduleVM())
-}
-
 
 @Composable
 fun ScheduleScreen(vm: ScheduleVM = koinViewModel()) {
     val state by vm.state.collectAsState()
     val context = LocalContext.current
-    val cal = Calendar.getInstance()
+
 
     Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
+        if (state.isLoading) CustomIndicator()
+        if (state.errorMsg.isNotBlank()) {
+            CustomAlertDialog(
+                onDismissReq = vm::errorMsgCleaner,
+                textMsg = state.errorMsg
+            )
+        }
+
         LazyColumn(
             modifier = Modifier
                 .fillMaxSize()
@@ -117,12 +122,13 @@ fun ScheduleScreen(vm: ScheduleVM = koinViewModel()) {
                         topText = "FROM",
                         mainText = state.dateFrom.ifBlank { "Select Date" },
                         onClick = {
+                            Log.d("SCHEDULE", "Button is pushed!")
                             DatePickerDialog(
                                 context,
                                 { _, y, m, d -> vm.dateFromUpdate("$d.${m + 1}.$y") },
-                                cal.get(1),
-                                cal.get(2),
-                                cal.get(5)
+                                2026,
+                                11,
+                                16
                             ).apply {
                                 datePicker.minDate = System.currentTimeMillis()
                             }.show()
@@ -159,9 +165,9 @@ fun ScheduleScreen(vm: ScheduleVM = koinViewModel()) {
                             DatePickerDialog(
                                 context,
                                 { _, y, m, d -> vm.dateToUpdate("$d.${m + 1}.$y") },
-                                cal.get(1),
-                                cal.get(2),
-                                cal.get(5),
+                                2026,
+                                11,
+                                16,
                             ).apply { datePicker.minDate = System.currentTimeMillis() }.show()
                         }
                     )
@@ -212,9 +218,14 @@ fun ScheduleScreen(vm: ScheduleVM = koinViewModel()) {
             }
             item {
                 Spacer(Modifier.height(42.dp))
-                Box(modifier = Modifier.fillMaxWidth().padding(bottom = 21.dp), contentAlignment = Alignment.Center) {
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(bottom = 21.dp),
+                    contentAlignment = Alignment.Center
+                ) {
                     UiKitButton(
-                        onClick = {},
+                        onClick = vm::onPublish,
                         name = "Publish"
                     )
                 }

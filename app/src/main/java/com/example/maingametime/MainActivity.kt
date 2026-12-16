@@ -19,6 +19,7 @@ import com.example.maingametime.presentation.landing.LandingScreen
 import com.example.maingametime.presentation.onboard.OnBoardScreen
 import com.example.maingametime.presentation.onboard.OnBoardingPage
 import com.example.maingametime.presentation.onboard.OnBoardingPages
+import com.example.maingametime.presentation.schedule.ScheduleScreen
 import com.example.maingametime.presentation.signin.SignInScreen
 import com.example.maingametime.presentation.signup.SignUpScreen
 import com.example.maingametime.presentation.splash.SplashScreen
@@ -87,7 +88,7 @@ class MainActivity : ComponentActivity() {
                         LandingScreen(
                             onStatisticsClick = {},
                             onDiscoverClick = {},
-                            onFabClick = {},
+                            onFabClick = {navController.navigate(Schedule)},
                             onChatClick = {},
                             onProfileClick = {},
                             onLogOutNav = {
@@ -100,6 +101,9 @@ class MainActivity : ComponentActivity() {
                             onLanguageClick = {},
                             onSkinChangeClick = {}
                         )
+                    }
+                    composable<Schedule> {
+                        ScheduleScreen()
                     }
                 }
             }
