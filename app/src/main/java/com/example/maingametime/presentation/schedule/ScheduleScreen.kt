@@ -23,6 +23,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.blur
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.Font
@@ -33,6 +34,7 @@ import androidx.compose.ui.unit.sp
 import com.example.maingametime.R
 import com.example.maingametime.presentation.common.CustomAlertDialog
 import com.example.maingametime.presentation.common.CustomIndicator
+import com.example.maingametime.presentation.common.SuccessScreen
 import com.example.uikit.UiKitButton
 import com.example.uikit.UiKitCheckBox
 import com.example.uikit.UiKitColor
@@ -42,12 +44,19 @@ import org.koin.compose.viewmodel.koinViewModel
 
 
 @Composable
-fun ScheduleScreen(vm: ScheduleVM = koinViewModel()) {
+fun ScheduleScreen(
+    vm: ScheduleVM = koinViewModel(),
+    onCloseClick: () -> Unit,
+    onStatisticsClick: () -> Unit
+) {
     val state by vm.state.collectAsState()
     val context = LocalContext.current
 
 
-    Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
+    Scaffold(
+        modifier = Modifier
+            .fillMaxSize()
+    ) { innerPadding ->
         if (state.isLoading) CustomIndicator()
         if (state.errorMsg.isNotBlank()) {
             CustomAlertDialog(
@@ -55,11 +64,21 @@ fun ScheduleScreen(vm: ScheduleVM = koinViewModel()) {
                 textMsg = state.errorMsg
             )
         }
+        if (state.isGameCreated) {
+            SuccessScreen(
+                onCloseClick = onCloseClick,
+                title = "Published Successful",
+                description = "Wanna change/edit your scheduled game before it begins?",
+                onButtonClick = onStatisticsClick,
+                buttonText = "Statistics"
+            )
+        }
 
         LazyColumn(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(innerPadding)
+                .then(if (state.isGameCreated) Modifier.blur(16.dp) else Modifier)
         ) {
             item {
                 Box(

@@ -88,7 +88,7 @@ class MainActivity : ComponentActivity() {
                         LandingScreen(
                             onStatisticsClick = {},
                             onDiscoverClick = {},
-                            onFabClick = {navController.navigate(Schedule)},
+                            onFabClick = { navController.navigate(Schedule) },
                             onChatClick = {},
                             onProfileClick = {},
                             onLogOutNav = {
@@ -103,8 +103,18 @@ class MainActivity : ComponentActivity() {
                         )
                     }
                     composable<Schedule> {
-                        ScheduleScreen()
+                        ScheduleScreen(
+                            onCloseClick = {
+                                navController.navigate(Landing) {
+                                    popUpTo(0) {
+                                        inclusive = true
+                                    }
+                                }
+                            },
+                            onStatisticsClick = {}
+                        )
                     }
+
                 }
             }
         }
