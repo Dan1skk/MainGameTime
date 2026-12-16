@@ -30,17 +30,12 @@ class DiscoverVM(
         viewModelScope.launch {
             _state.update { it.copy(isLoading = true) }
             try {
-                val games = getGamesUseCase()
+                val games = getGamesUseCase().sortedByDescending { it.createdAt }
                 val users = getAllUsersUseCase()
-
-                val trending = games.filter { it.status == "waiting" }.take(4)
-                val latest = games.sortedByDescending { it.createdAt }
 
                 _state.update {
                     it.copy(
                         allGames = games,
-                        trendingGames = trending,
-                        latestGames = latest,
                         usersList = users,
                         isLoading = false
                     )

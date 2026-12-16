@@ -105,7 +105,7 @@ fun DiscoverScreen(
                     )
                 }
             }
-            items(state.trendingGames) { game ->
+            items(state.allGames) { game ->
 
                 val host = state.usersList.find { it.id == game.creatorId }
                 val guest = state.usersList.find { it.id == game.opponentId }

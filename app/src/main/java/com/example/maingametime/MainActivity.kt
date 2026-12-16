@@ -112,7 +112,8 @@ class MainActivity : ComponentActivity() {
                                     }
                                 }
                             },
-                            onStatisticsClick = {}
+                            onStatisticsClick = {},
+                            backClick = {navController.popBackStack()}
                         )
                     }
                     composable<Discover> {
