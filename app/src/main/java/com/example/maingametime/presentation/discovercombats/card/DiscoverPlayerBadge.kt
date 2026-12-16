@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -18,42 +19,31 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
+import com.example.maingametime.R
 import com.example.maingametime.presentation.common.PoppinsBold
 import com.example.maingametime.presentation.common.PoppinsReg
 import com.example.uikit.UiKitColor
 
 @Composable
 fun DiscoverPlayerBadge(
-    playerType: String,
     imgRes: String,
     playerName: String
 ) {
-    Row(verticalAlignment = Alignment.Top) {
-        Box(
+    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+        AsyncImage(
+            model = imgRes.ifBlank { R.drawable.question },
+            contentDescription = null,
             modifier = Modifier
-                .size(20.dp, 9.dp)
-                .clip(shape = CircleShape)
-                .background(shape = CircleShape, brush = UiKitColor.redGradientMain),
-            contentAlignment = Alignment.Center
-        ) {
-            Text(
-                text = playerType,
-                color = Color.White,
-                fontFamily = PoppinsReg.fontFamily,
-                fontSize = 4.sp
-            )
-        }
-        Column(modifier = Modifier.padding(top = 4.dp)) {
-            AsyncImage(
-                model = imgRes,
-                contentDescription = null
-            )
-            Spacer(Modifier.height(4.dp))
-            Text(
-                text = playerName,
-                fontSize = 6.sp,
-                fontFamily = PoppinsBold.fontFamily
-            )
-        }
+                .clip(CircleShape)
+                .size(26.dp)
+
+        )
+        Spacer(Modifier.height(4.dp))
+        Text(
+            text = playerName,
+            fontSize = 6.sp,
+            fontFamily = PoppinsBold.fontFamily
+        )
     }
+
 }

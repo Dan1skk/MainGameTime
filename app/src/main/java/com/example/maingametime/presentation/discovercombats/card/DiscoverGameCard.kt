@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -35,46 +36,49 @@ fun DiscoverGameCard(
     Row(
         modifier = Modifier
             .fillMaxWidth()
+            .padding(horizontal = 30.dp)
             .clip(shape = RoundedCornerShape(10.dp))
             .border(width = 1.dp, color = UiKitColor.redMain, shape = RoundedCornerShape(10.dp))
             .padding(10.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        DiscoverPlayerBadge(
-            playerType = "Host",
-            imgRes = hostUserPic,
-            playerName = hostUserName
-        )
-        Text(
-            "VS",
-            fontFamily = PoppinsBold.fontFamily,
-            fontSize = 20.sp,
-            color = UiKitColor.redMain,
-            modifier = Modifier.padding(horizontal = 12.dp)
-        )
-        DiscoverPlayerBadge(
-            playerType = "Guest",
-            imgRes = guestUserPic,
-            playerName = guestUserName
-        )
-        Spacer(Modifier.width(26.dp))
-        Row(
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically,
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            DiscoverItem(
-                title = "Game Name:",
-                content = gameName
+            DiscoverPlayerBadge(
+                imgRes = hostUserPic,
+                playerName = hostUserName
             )
-            DiscoverItem(
-                title = "Status:",
-                content = gameStatus
+            Text(
+                "VS",
+                fontFamily = PoppinsBold.fontFamily,
+                fontSize = 20.sp,
+                color = UiKitColor.redMain,
+                modifier = Modifier.padding(horizontal = 10.dp)
             )
-            DiscoverItem(
-                title = "Winning Price:",
-                content = "$${winPrice}"
+            DiscoverPlayerBadge(
+                imgRes = guestUserPic,
+                playerName = guestUserName
             )
+            Spacer(Modifier.width(16.dp))
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween,
+                modifier = Modifier.weight(1f)
+            ) {
+                DiscoverItem(
+                    title = "Game Name:",
+                    content = gameName,
+                    modifier = Modifier.weight(1f)
+                )
+                DiscoverItem(
+                    title = "Status:",
+                    content = gameStatus,
+                    modifier = Modifier.weight(1f)
+                )
+                DiscoverItem(
+                    title = "Winning Price:",
+                    content = "$${winPrice}",
+                    modifier = Modifier.weight(1f)
+                )
+            }
         }
-    }
+
 }

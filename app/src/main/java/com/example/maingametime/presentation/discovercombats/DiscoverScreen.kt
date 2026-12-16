@@ -1,5 +1,6 @@
 package com.example.maingametime.presentation.discovercombats
 
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -29,20 +30,33 @@ import com.example.maingametime.presentation.common.PoppinsReg
 import com.example.maingametime.presentation.discovercombats.card.DiscoverGameCard
 import com.example.maingametime.presentation.discovercombats.topbar.DiscoverTopBar
 import com.example.uikit.UiKitColor
+import com.example.uikit.bottombar.UiKitBottomBar
 import org.koin.androidx.compose.koinViewModel
-
-
 
 
 @Composable
 fun DiscoverScreen(
     vm: DiscoverVM = koinViewModel(),
-    onBackClick: () -> Unit
+    onBackClick: () -> Unit,
+    onDiscoverClick: () -> Unit,
+    onChatClick: () -> Unit,
+    onFabClick: () -> Unit,
+    onProfileClick: () -> Unit,
+    onStatisticsClick: () -> Unit,
 ) {
     val state by vm.state.collectAsState()
 
     Scaffold(
         modifier = Modifier.fillMaxSize(),
+        bottomBar = {
+            UiKitBottomBar(
+                statisticsClick = onStatisticsClick,
+                discoverClick = onDiscoverClick,
+                fabClick = onFabClick,
+                chatClick = onChatClick,
+                profileClick = onProfileClick
+            )
+        }
     ) { innerPadding ->
 
         if (state.isLoading) CustomIndicator()
@@ -100,12 +114,13 @@ fun DiscoverScreen(
                 DiscoverGameCard(
                     hostUserPic = host?.userpic ?: "",
                     guestUserPic = guest?.userpic ?: "",
-                    hostUserName = host?.userName?: "Loading...",
+                    hostUserName = host?.userName ?: "Loading...",
                     guestUserName = guest?.userName ?: "No opponent",
                     gameName = game.gameName,
                     gameStatus = game.status,
                     winPrice = game.winningPrice.toString(),
                 )
+
             }
         }
     }

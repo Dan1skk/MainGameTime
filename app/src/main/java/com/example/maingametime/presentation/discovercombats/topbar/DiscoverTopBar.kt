@@ -34,11 +34,12 @@ fun DiscoverTopBar(
         modifier = Modifier
             .fillMaxWidth()
             .background(UiKitColor.redGradientMain)
-            .statusBarsPadding()
-            .height(266.dp)
             .padding(horizontal = 30.dp)
     ) {
-        IconButton(onClick = backClick, modifier = Modifier.padding(top = 16.dp)) {
+        IconButton(
+            onClick = backClick, modifier = Modifier
+                .statusBarsPadding()
+        ) {
             Icon(
                 painter = painterResource(R.drawable.back_icon),
                 contentDescription = null,
@@ -48,7 +49,7 @@ fun DiscoverTopBar(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(top = 36.dp),
+                .padding(top = 26.dp),
             verticalAlignment = Alignment.Bottom,
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
@@ -70,6 +71,6 @@ fun DiscoverTopBar(
             textFieldValue = searchState,
             textFieldChange = onSearchChange
         )
-//        Spacer(Modifier.height(28.dp))
+        Spacer(Modifier.height(28.dp))
     }
 }

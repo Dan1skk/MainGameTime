@@ -117,7 +117,12 @@ class MainActivity : ComponentActivity() {
                     }
                     composable<Discover> {
                         DiscoverScreen(
-                            onBackClick = { navController.popBackStack() }
+                            onBackClick = { navController.popBackStack() },
+                            onDiscoverClick = {navController.navigate(Discover)},
+                            onChatClick = {},
+                            onFabClick = {navController.navigate(Schedule)},
+                            onProfileClick = {},
+                            onStatisticsClick = {}
                         )
                     }
 
