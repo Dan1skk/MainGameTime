@@ -15,6 +15,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.example.maingametime.presentation.discovercombats.DiscoverScreen
 import com.example.maingametime.presentation.landing.LandingScreen
 import com.example.maingametime.presentation.onboard.OnBoardScreen
 import com.example.maingametime.presentation.onboard.OnBoardingPage
@@ -87,7 +88,7 @@ class MainActivity : ComponentActivity() {
                     composable<Landing> {
                         LandingScreen(
                             onStatisticsClick = {},
-                            onDiscoverClick = {},
+                            onDiscoverClick = { navController.navigate(Discover) },
                             onFabClick = { navController.navigate(Schedule) },
                             onChatClick = {},
                             onProfileClick = {},
@@ -111,6 +112,17 @@ class MainActivity : ComponentActivity() {
                                     }
                                 }
                             },
+                            onStatisticsClick = {},
+                            backClick = {navController.popBackStack()}
+                        )
+                    }
+                    composable<Discover> {
+                        DiscoverScreen(
+                            onBackClick = { navController.popBackStack() },
+                            onDiscoverClick = {navController.navigate(Discover)},
+                            onChatClick = {},
+                            onFabClick = {navController.navigate(Schedule)},
+                            onProfileClick = {},
                             onStatisticsClick = {}
                         )
                     }

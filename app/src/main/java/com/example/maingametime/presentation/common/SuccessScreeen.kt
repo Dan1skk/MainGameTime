@@ -42,6 +42,7 @@ fun SuccessScreen(
     Column(
         modifier = modifier
             .fillMaxSize()
+            .clickable(onClick = {})
             .background(color = UiKitColor.redMain.copy(alpha = 0.5f))
             .statusBarsPadding()
             .padding(horizontal = 44.dp, vertical = 68.dp),

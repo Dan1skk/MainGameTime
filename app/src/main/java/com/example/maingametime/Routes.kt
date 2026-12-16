@@ -19,3 +19,6 @@ object Landing
 
 @Serializable
 object Schedule
+
+@Serializable
+object Discover

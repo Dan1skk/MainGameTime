@@ -4,6 +4,7 @@ import android.app.DatePickerDialog
 import android.app.TimePickerDialog
 import android.util.Log
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -12,6 +13,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
@@ -47,7 +49,8 @@ import org.koin.compose.viewmodel.koinViewModel
 fun ScheduleScreen(
     vm: ScheduleVM = koinViewModel(),
     onCloseClick: () -> Unit,
-    onStatisticsClick: () -> Unit
+    onStatisticsClick: () -> Unit,
+    backClick: () -> Unit
 ) {
     val state by vm.state.collectAsState()
     val context = LocalContext.current
@@ -56,24 +59,8 @@ fun ScheduleScreen(
     Scaffold(
         modifier = Modifier
             .fillMaxSize()
+            .imePadding()
     ) { innerPadding ->
-        if (state.isLoading) CustomIndicator()
-        if (state.errorMsg.isNotBlank()) {
-            CustomAlertDialog(
-                onDismissReq = vm::errorMsgCleaner,
-                textMsg = state.errorMsg
-            )
-        }
-        if (state.isGameCreated) {
-            SuccessScreen(
-                onCloseClick = onCloseClick,
-                title = "Published Successful",
-                description = "Wanna change/edit your scheduled game before it begins?",
-                onButtonClick = onStatisticsClick,
-                buttonText = "Statistics"
-            )
-        }
-
         LazyColumn(
             modifier = Modifier
                 .fillMaxSize()
@@ -90,7 +77,8 @@ fun ScheduleScreen(
                     Spacer(Modifier.height(16.dp))
                     Image(
                         painter = painterResource(R.drawable.back_icon),
-                        contentDescription = null
+                        contentDescription = null,
+                        modifier = Modifier.clickable(onClick = backClick)
                     )
                     Spacer(Modifier.height(36.dp))
                 }
@@ -249,6 +237,22 @@ fun ScheduleScreen(
                     )
                 }
             }
+        }
+        if (state.isLoading) CustomIndicator()
+        if (state.errorMsg.isNotBlank()) {
+            CustomAlertDialog(
+                onDismissReq = vm::errorMsgCleaner,
+                textMsg = state.errorMsg
+            )
+        }
+        if (state.isGameCreated) {
+            SuccessScreen(
+                onCloseClick = onCloseClick,
+                title = "Published Successful",
+                description = "Wanna change/edit your scheduled game before it begins?",
+                onButtonClick = onStatisticsClick,
+                buttonText = "Statistics"
+            )
         }
     }
 }
