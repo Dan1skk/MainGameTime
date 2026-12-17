@@ -13,7 +13,7 @@ import androidx.compose.ui.unit.dp
 import com.example.uikit.UiKitCard
 
 @Composable
-fun LandingContent(modifier: Modifier = Modifier) {
+fun LandingContent(modifier: Modifier = Modifier, onCardClick: (LandingCardType) -> Unit) {
     LazyColumn(
         modifier = modifier
             .fillMaxSize()
@@ -26,7 +26,7 @@ fun LandingContent(modifier: Modifier = Modifier) {
                 header = item.title,
                 description = item.description,
                 img = item.imgRes,
-                onClick = {},
+                onClick = {onCardClick(item.cardType)},
                 imgModifier = Modifier.size(120.dp, 100.dp)
             )
         }

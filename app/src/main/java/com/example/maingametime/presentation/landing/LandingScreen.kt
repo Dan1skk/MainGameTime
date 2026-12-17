@@ -73,13 +73,23 @@ fun LandingScreen(
             },
             topBar = {
                 LandingTopBar(
-                    onHamburgerClick = {scope.launch { modalState.open() }},
+                    onHamburgerClick = { scope.launch { modalState.open() } },
                     imgRes = state.userInfoModel?.userpic ?: "",
                     userName = state.userInfoModel?.userName ?: "Loading..."
                 )
             }
         ) { innerPadding ->
-            LandingContent(modifier = Modifier.padding(innerPadding))
+            LandingContent(
+                modifier = Modifier.padding(innerPadding),
+                onCardClick = { type ->
+                    when(type) {
+                        LandingCardType.DISCOVER -> onDiscoverClick()
+                        LandingCardType.STATISTICS -> onStatisticsClick()
+                        LandingCardType.SCHEDULE -> onFabClick()
+                        LandingCardType.CHAT -> onChatClick()
+                    }
+                }
+            )
         }
     }
 }
