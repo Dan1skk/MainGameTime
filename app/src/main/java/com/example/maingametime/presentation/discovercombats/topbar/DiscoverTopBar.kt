@@ -36,9 +36,10 @@ fun DiscoverTopBar(
             .background(UiKitColor.redGradientMain)
             .padding(horizontal = 30.dp)
     ) {
+        Spacer(Modifier.height(16.dp))
         IconButton(
             onClick = backClick, modifier = Modifier
-                .statusBarsPadding()
+//                .statusBarsPadding()
         ) {
             Icon(
                 painter = painterResource(R.drawable.back_icon),
