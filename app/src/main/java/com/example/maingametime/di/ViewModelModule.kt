@@ -1,5 +1,6 @@
 package com.example.maingametime.di
 
+import com.example.maingametime.presentation.combatinfo.CombatVM
 import com.example.maingametime.presentation.discovercombats.DiscoverVM
 import com.example.maingametime.presentation.landing.LandingVM
 import com.example.maingametime.presentation.schedule.ScheduleVM
@@ -16,4 +17,5 @@ val ViewModelModule = module {
     viewModelOf(::SplashVM)
     viewModelOf(::ScheduleVM)
     viewModelOf(::DiscoverVM)
+    viewModelOf(::CombatVM)
 }

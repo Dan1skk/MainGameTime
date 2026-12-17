@@ -22,3 +22,6 @@ object Schedule
 
 @Serializable
 object Discover
+
+@Serializable
+data class CombatInfo(val gameID: Long)

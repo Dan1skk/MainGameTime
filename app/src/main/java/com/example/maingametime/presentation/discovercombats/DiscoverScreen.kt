@@ -35,6 +35,7 @@ fun DiscoverScreen(
     onFabClick: () -> Unit,
     onProfileClick: () -> Unit,
     onStatisticsClick: () -> Unit,
+    onGameClick: (Long) -> Unit
 ) {
     val state by vm.state.collectAsState()
 
@@ -82,6 +83,7 @@ fun DiscoverScreen(
                     gameName = game.gameName,
                     gameStatus = game.status,
                     winPrice = game.winningPrice.toString(),
+                    onClick = { onGameClick(game.id) }
                 )
 
             }
@@ -94,7 +96,9 @@ fun DiscoverScreen(
             }
             item {
                 LazyRow(
-                    modifier = Modifier.fillMaxWidth().padding(horizontal = 30.dp),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 30.dp),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
@@ -120,11 +124,12 @@ fun DiscoverScreen(
                 DiscoverGameCard(
                     hostUserPic = host?.userpic ?: "",
                     guestUserPic = guest?.userpic ?: "",
-                    hostUserName = host?.userName ?: "Loading...",
-                    guestUserName = guest?.userName ?: "Loading...",
+                    hostUserName = host?.userName ?: "No opponent",
+                    guestUserName = guest?.userName ?: "No opponent",
                     gameName = game.gameName,
                     gameStatus = game.status,
-                    winPrice = game.winningPrice.toString()
+                    winPrice = game.winningPrice.toString(),
+                    onClick = { onGameClick(game.id) }
                 )
             }
         }

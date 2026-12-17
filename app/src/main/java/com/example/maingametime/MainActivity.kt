@@ -15,6 +15,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.example.maingametime.presentation.combatinfo.CombatInfoScreen
 import com.example.maingametime.presentation.discovercombats.DiscoverScreen
 import com.example.maingametime.presentation.landing.LandingScreen
 import com.example.maingametime.presentation.onboard.OnBoardScreen
@@ -123,10 +124,17 @@ class MainActivity : ComponentActivity() {
                             onChatClick = {},
                             onFabClick = {navController.navigate(Schedule)},
                             onProfileClick = {},
-                            onStatisticsClick = {}
+                            onStatisticsClick = {},
+                            onGameClick = {gameID ->
+                                navController.navigate(CombatInfo(gameID = gameID))
+                            }
                         )
                     }
-
+                    composable<CombatInfo> {
+                        CombatInfoScreen(
+                            onBackClick = {navController.popBackStack()}
+                        )
+                    }
                 }
             }
         }

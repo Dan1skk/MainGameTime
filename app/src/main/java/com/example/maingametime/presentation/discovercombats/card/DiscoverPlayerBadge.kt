@@ -27,13 +27,15 @@ import com.example.uikit.UiKitColor
 @Composable
 fun DiscoverPlayerBadge(
     imgRes: String,
-    playerName: String
+    playerName: String,
+    imdModifier: Modifier = Modifier,
+    fontSize: Int = 6
 ) {
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
         AsyncImage(
             model = imgRes.ifBlank { R.drawable.question },
             contentDescription = null,
-            modifier = Modifier
+            modifier = imdModifier
                 .clip(CircleShape)
                 .size(26.dp)
 
@@ -41,7 +43,7 @@ fun DiscoverPlayerBadge(
         Spacer(Modifier.height(4.dp))
         Text(
             text = playerName,
-            fontSize = 6.sp,
+            fontSize = fontSize.sp,
             fontFamily = PoppinsBold.fontFamily
         )
     }
