@@ -7,5 +7,5 @@ data class CombatState(
     val isLoading: Boolean = false,
     val errorMsg: String = "",
     val gameInfoModel: GameInfoModel? = null,
-    val usersList: List<UserInfoModel> = emptyList()
+    val usersList: List<UserInfoModel> = emptyList(),
 )
